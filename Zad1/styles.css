@@ -1,0 +1,162 @@
+body {
+	background: #7da2b5;
+	margin:0px;
+}
+
+.track {
+	position:absolute;
+	top:70%;
+	height:30%;
+	width:100%;
+	background:#161717;
+}
+
+.road_line {
+	position:absolute;
+	top:50%;
+	height:30px;
+	width:13%;
+	background:white;
+}
+
+.bus_body {
+	position:absolute;
+	top:30%;
+	left:23%;
+	height:45%;
+	width:54%;
+	background:#ffd900;
+	border-radius:30px;
+}
+
+.window {
+	position:absolute;
+	top:30px;
+	height:150px;
+	width:150px;
+	background:#44cbfc;
+	border-radius:10px;
+}
+
+.front_window {
+	position:absolute;
+	top:30px;
+	height:220px;
+	width:100px;
+	background:#44cbfc;
+	border-top-left-radius:20px;
+	border-bottom-left-radius:20px;
+}
+
+.bus_wheel {
+	position:absolute;
+	top:460px;
+	height:100px;
+	width:100px;
+	background:#505454;
+	border-radius:50%;
+}
+
+.line {
+	position:absolute;
+	top:8%;
+	height:10px;
+	width:100%;
+	background:#707d7d;
+}
+
+.element1 {
+	position:absolute;
+	top:190px;
+	left:700px;
+	height:40px;
+	width:130px;
+	background:black;
+	border-radius:20px;
+}
+
+.element2 {
+	position:absolute;
+	top:150px;
+	left:740px;
+	height:10px;
+	width:130px;
+	background:black;
+	border-radius:20px;
+	transform: rotate(-40deg);
+}
+
+.element3 {
+	position:absolute;
+	top:85px;
+	left:730px;
+	height:10px;
+	width:130px;
+	background:black;
+	border-radius:20px;
+	transform: rotate(25deg);
+}
+
+.element4 {
+	position:absolute;
+	top:57px;
+	left:705px;
+	height:10px;
+	width:70px;
+	background:black;
+	border-radius:20px;
+}
+
+.side_line_top {
+	position:absolute;
+	top:70%;
+	height:10px;
+	width:80%;
+	background:red;
+	border-top-right-radius:20px;
+	border-bottom-right-radius:20px;
+}
+
+.side_line_bottom {
+	position:absolute;
+	top:80%;
+	left:5%;
+	height:10px;
+	width:75%;
+	background:red;
+	border-radius:20px
+}
+
+.front_white_light {
+	position:absolute;
+	left:814px;
+	top:254px;
+	height:15px;
+	width:15px;
+	background:white;
+}
+
+.front_orange_light {
+	position:absolute;
+	left:814px;
+	top:269px;
+	height:15px;
+	width:15px;
+	background:orange;
+}
+
+.back_red_light {
+	position:absolute;
+	top:254px;
+	height:15px;
+	width:15px;
+	background:red;
+}
+
+.back_orange_light {
+	position:absolute;
+	top:269px;
+	height:15px;
+	width:15px;
+	background:orange;
+}
