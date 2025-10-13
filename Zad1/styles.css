@@ -1,6 +1,6 @@
 body {
 	background: #7da2b5;
-	margin:0px;
+	margin:0%;
 }
 
 .track {
@@ -14,7 +14,7 @@ body {
 .road_line {
 	position:absolute;
 	top:50%;
-	height:30px;
+	height:10%;
 	width:13%;
 	background:white;
 }
@@ -26,33 +26,33 @@ body {
 	height:45%;
 	width:54%;
 	background:#ffd900;
-	border-radius:30px;
+	border-radius:10%;
 }
 
 .window {
 	position:absolute;
-	top:30px;
-	height:150px;
-	width:150px;
+	top:10%;
+	height:50%;
+	width:17%;
 	background:#44cbfc;
-	border-radius:10px;
+	border-radius:5%;
 }
 
 .front_window {
 	position:absolute;
-	top:30px;
-	height:220px;
-	width:100px;
+	top:10%;
+	height:70%;
+	width:12.1%;
 	background:#44cbfc;
-	border-top-left-radius:20px;
-	border-bottom-left-radius:20px;
+	border-top-left-radius:5%;
+	border-bottom-left-radius:5%;
 }
 
 .bus_wheel {
 	position:absolute;
-	top:460px;
-	height:100px;
-	width:100px;
+	top:67%;
+	height:13%;
+	width:6%;
 	background:#505454;
 	border-radius:50%;
 }
@@ -60,103 +60,103 @@ body {
 .line {
 	position:absolute;
 	top:8%;
-	height:10px;
+	height:1.5%;
 	width:100%;
 	background:#707d7d;
 }
 
 .element1 {
 	position:absolute;
-	top:190px;
-	left:700px;
-	height:40px;
-	width:130px;
+	top:27%;
+	left:45%;
+	height:5%;
+	width:10%;
 	background:black;
-	border-radius:20px;
+	border-radius:50%;
 }
 
 .element2 {
 	position:absolute;
-	top:150px;
-	left:740px;
-	height:10px;
-	width:130px;
+	top:21.5%;
+	left:48%;
+	height:1.5%;
+	width:8.5%;
 	background:black;
-	border-radius:20px;
+	border-radius:5%;
 	transform: rotate(-40deg);
 }
 
 .element3 {
 	position:absolute;
-	top:85px;
-	left:730px;
-	height:10px;
-	width:130px;
+	top:12%;
+	left:47.5%;
+	height:1.5%;
+	width:8.5%;
 	background:black;
-	border-radius:20px;
+	border-radius:5%;
 	transform: rotate(25deg);
 }
 
 .element4 {
 	position:absolute;
-	top:57px;
-	left:705px;
-	height:10px;
-	width:70px;
+	top:8%;
+	left:46%;
+	height:1.5%;
+	width:5%;
 	background:black;
-	border-radius:20px;
+	border-radius:25%;
 }
 
 .side_line_top {
 	position:absolute;
 	top:70%;
-	height:10px;
+	height:3%;
 	width:80%;
 	background:red;
-	border-top-right-radius:20px;
-	border-bottom-right-radius:20px;
+	border-top-right-radius:5%;
+	border-bottom-right-radius:5%;
 }
 
 .side_line_bottom {
 	position:absolute;
 	top:80%;
 	left:5%;
-	height:10px;
+	height:3%;
 	width:75%;
 	background:red;
-	border-radius:20px
+	border-radius:5%
 }
 
 .front_white_light {
 	position:absolute;
-	left:814px;
-	top:254px;
-	height:15px;
-	width:15px;
+	left:98.2%;
+	top:81%;
+	height:4.5%;
+	width:1.8%;
 	background:white;
 }
 
 .front_orange_light {
 	position:absolute;
-	left:814px;
-	top:269px;
-	height:15px;
-	width:15px;
+	left:98.2%;
+	top:85%;
+	height:4.5%;
+	width:1.8%;
 	background:orange;
 }
 
 .back_red_light {
 	position:absolute;
-	top:254px;
-	height:15px;
-	width:15px;
+	top:81%;
+	height:4.5%;
+	width:1.8%;
 	background:red;
 }
 
 .back_orange_light {
 	position:absolute;
-	top:269px;
-	height:15px;
-	width:15px;
+	top:85%;
+	height:4.5%;
+	width:1.8%;
 	background:orange;
 }
