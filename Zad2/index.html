@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <link rel="stylesheet" type="text/css" href="theme.css">
+        <script src="scripts.js"></script>
+        <title>MyTODO App</title>
+    </head>
+    <body>
+        <h1>MyNotes</h1>
+        <div id="todoListView"> 
+        </div>
+        <label for="inputSearch">Search</label>
+        <input type="text" id="inputSearch" placeholder="Search tasks...">
+
+            <form>
+                <label for="inputTitle">Title</label>
+                <input type="text" id="inputTitle"/>
+                <label for="inputDescription">Description</label>
+                <input type="text" id="inputDescription"/>
+                <label for="inputPlace">Place</label>
+                <input type="text" id="inputPlace"/>
+                <label for="inputDate">Due date</label>
+                <input type="date" id="inputDate"/>
+                <input type="button" value="add" onclick="addTodo()" aria-label="add task"/>
+            </form>
+    </body>
+</html>
