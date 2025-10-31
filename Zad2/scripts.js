@@ -50,9 +50,15 @@ function updateTodoList() {
 
     const filterInput = document.getElementById("inputSearch");
     const filterValue = filterInput.value.toLowerCase();
+    const lowerDateFilter = document.getElementById("searchAfterThisDate");
+    const higherDateFilter = document.getElementById("searchBeforeThisDate");
+    const filteredByDatesList = todoList.filter(todo => {
+    return isDateAfterGiven(todo.dueDate, lowerDateFilter.value) &&
+           isDateBeforeGiven(todo.dueDate, higherDateFilter.value);
+    });
 
-    for (let i = 0; i < todoList.length; i++) {
-        const todo = todoList[i];
+    for (let i = 0; i < filteredByDatesList.length; i++) {
+        const todo = filteredByDatesList[i];
         
         if (
             filterValue === "" ||
@@ -142,6 +148,38 @@ let updateJSONbin = function() {
     req.setRequestHeader("X-Master-Key", "$2a$10$mI7k.UYKIm5dMLyuHiWPEeqBEF3E6v7v5BgWUZ30TF/nQFYpQ4YCq");
     req.send(JSON.stringify(todoList));
 }
+
+function resetDateRange() {
+    document.getElementById("searchBeforeThisDate").value= "";
+    document.getElementById("searchAfterThisDate").value= "";
+}
+
+function isDateAfterGiven (testedDate, otherDate) {
+    if(otherDate == "") {
+        return true;
+    }
+    return new Date(testedDate) >= new Date(otherDate);
+}
+
+function isDateBeforeGiven (testedDate, otherDate) {
+    if(otherDate == "") {
+        return true;
+    }
+    return new Date(testedDate) <= new Date(otherDate);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById("searchBeforeThisDate");
+    searchInput.addEventListener("input", updateTodoList);
+    updateTodoList();
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById("searchAfterThisDate");
+    searchInput.addEventListener("input", updateTodoList);
+    updateTodoList();
+});
+
 
 
     

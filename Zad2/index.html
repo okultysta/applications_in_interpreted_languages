@@ -16,7 +16,18 @@
             <div class = "row mb-3 w-50  ">
                 <label for="inputSearch">Search</label>
                 <input type="text" id="inputSearch" class="form-control" placeholder="Search tasks...">
+                <h2 class="text-muted">Enter the dates below to show tasks from given range:</h2>
+                <label for="searchAfterThisDate">After....</label>
+                <input type="date" id="searchAfterThisDate" class="form-control"/>
+                <label for="searchBeforeThisDate">Before...</label>
+                <input type="date" id="searchBeforeThisDate" class="form-control mb-3"/>
+                <div type ="col2 w-25">
+                    <input type="button" value="Reset" onclick="resetDateRange(), updateTodoList()" aria-label="add task" class="btn btn-secondary"/>
+                </div>
+                
+                
             </div>
+
             <div id="todoListView ">
                 <table class="table table-striped table-hover border rounded 
                 "> 
