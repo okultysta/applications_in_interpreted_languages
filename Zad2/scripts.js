@@ -45,8 +45,8 @@ function formatDate(date) {
 }
 
 function updateTodoList() {
-    const todoListDiv = document.getElementById("todoListView");
-    todoListDiv.innerHTML = "";
+    const todoListTable = document.getElementById("toDoListTable");
+    todoListTable.innerHTML = "";
 
     const filterInput = document.getElementById("inputSearch");
     const filterValue = filterInput.value.toLowerCase();
@@ -60,27 +60,27 @@ function updateTodoList() {
             todo.description.toLowerCase().includes(filterValue) ||
             (todo.place && todo.place.toLowerCase().includes(filterValue))
         ) {
-            const todoElement = document.createElement("div");
+            const todoElement = document.createElement("tr");
             todoElement.className = "todo-item";
             
             const todoContent = `
-                <h3>${todo.title || 'Brak tytułu'}</h3>
-                <p><strong>Opis:</strong> ${todo.description || 'Brak opisu'}</p>
-                <p><strong>Miejsce:</strong> ${todo.place || 'Nie podano'}</p>
-                <p><strong>Termin:</strong> ${formatDate(todo.dueDate)}</p>
+                <td>${todo.title || 'no title'}</td>
+                <td>${todo.description || 'no description'}</td>
+                <td>${todo.place || 'no place'}</td>
+                <td>${formatDate(todo.dueDate)}</td>
             `;
             
             todoElement.innerHTML = todoContent;
 
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "Usuń";
-            deleteButton.className = "delete-btn";
-            deleteButton.addEventListener("click", function() {
-                deleteTodo(i);
-            });
+            // const deleteButton = document.createElement("button");
+            // deleteButton.textContent = "Usuń";
+            // deleteButton.className = "delete-btn";
+            // deleteButton.addEventListener("click", function() {
+            //     deleteTodo(i);
+            // });
             
-            todoElement.appendChild(deleteButton);
-            todoListDiv.appendChild(todoElement);
+            // todoElement.appendChild(deleteButton);
+            todoListTable.appendChild(todoElement);
         }
     }
 }
