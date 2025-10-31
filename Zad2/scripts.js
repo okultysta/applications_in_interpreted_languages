@@ -27,8 +27,8 @@ function initList() {
 //initList(); 
 
 let req = new XMLHttpRequest();
-req.open("GET", "https://api.jsonbin.io/v3/b/68fe1a6743b1c97be98233a1/latest", true);
-req.setRequestHeader("X-Master-Key", "$2a$10$R8UiOrB/4fWozVzzVRErze01kWLChELu0Kqezqe8E6fvQbz8xumD.");
+req.open("GET", "https://api.jsonbin.io/v3/b/690508fdd0ea881f40ca193a/latest", true);
+req.setRequestHeader("X-Master-Key", "$2a$10$mI7k.UYKIm5dMLyuHiWPEeqBEF3E6v7v5BgWUZ30TF/nQFYpQ4YCq");
 req.send();
 req.onreadystatechange = () => {
   if (req.readyState == XMLHttpRequest.DONE) {
@@ -88,18 +88,7 @@ function updateTodoList() {
 function deleteTodo(index) {
     todoList.splice(index, 1);
     window.localStorage.setItem("todos", JSON.stringify(todoList));
-    let req = new XMLHttpRequest();
-
-    req.onreadystatechange = () => {
-    if (req.readyState == XMLHttpRequest.DONE) {
-       updateTodoList();
-    }
-};
-
-req.open("PUT", "https://api.jsonbin.io/v3/b/68fe1a6743b1c97be98233a1", true);
-req.setRequestHeader("Content-Type", "application/json");
-req.setRequestHeader("X-Master-Key", "$2a$10$R8UiOrB/4fWozVzzVRErze01kWLChELu0Kqezqe8E6fvQbz8xumD.");
-req.send(JSON.stringify(todoList));
+    updateJSONbin();
 }
 
 function addTodo() {
@@ -119,13 +108,14 @@ function addTodo() {
     todoList.push(newTodo);
     window.localStorage.setItem("todos", JSON.stringify(todoList));
     
-    // Czyszczenie formularza
+   
     inputTitle.value = '';
     inputDescription.value = '';
     inputPlace.value = '';
     inputDate.value = '';
     
     updateTodoList();
+    updateJSONbin();
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -137,5 +127,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 let updateJSONbin = function() {
+    let req = new XMLHttpRequest();
+
+        req.onreadystatechange = () => {
+        if (req.readyState == XMLHttpRequest.DONE) {
+        updateTodoList();
+        }
+    };
+
+    req.open("PUT", "https://api.jsonbin.io/v3/b/690508fdd0ea881f40ca193a", true);
+    req.setRequestHeader("Content-Type", "application/json");
+    req.setRequestHeader("X-Master-Key", "$2a$10$mI7k.UYKIm5dMLyuHiWPEeqBEF3E6v7v5BgWUZ30TF/nQFYpQ4YCq");
+    req.send(JSON.stringify(todoList));
+}
+
+
     
-    }
+    
