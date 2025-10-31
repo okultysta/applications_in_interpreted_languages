@@ -72,14 +72,16 @@ function updateTodoList() {
             
             todoElement.innerHTML = todoContent;
 
-            // const deleteButton = document.createElement("button");
-            // deleteButton.textContent = "Usuń";
-            // deleteButton.className = "delete-btn";
-            // deleteButton.addEventListener("click", function() {
-            //     deleteTodo(i);
-            // });
-            
-            // todoElement.appendChild(deleteButton);
+            const tdButton = document.createElement("td");
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
+            deleteButton.addEventListener("click", function() {
+                deleteTodo(i);
+            });
+            deleteButton.className = "btn btn-primary btn-sm btn-danger"
+            tdButton.appendChild(deleteButton);
+            todoElement.appendChild(tdButton);
             todoListTable.appendChild(todoElement);
         }
     }
