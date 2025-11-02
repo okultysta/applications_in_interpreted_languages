@@ -1,6 +1,8 @@
 "use strict";
 
 
+
+//rozwiazanie doprowadzone do stanu "działającego" przez DeepSeek ( problemy z importem modułu grok więc jako zwykłe żadanie HTTP)
 async function getCategoryFromAI(toDo) {
     const requestBody = {
         "model": "llama-3.1-8b-instant",
