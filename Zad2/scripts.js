@@ -1,4 +1,42 @@
 "use strict";
+
+
+async function getCategoryFromAI(toDo) {
+    const requestBody = {
+        "model": "llama-3.1-8b-instant",
+        "messages": [
+            {
+                "role": "user",
+                "content": `I will give you the title and description of the task from my ToDo app.
+                You will assign the task to one of the given categories. 
+                In return, i want only the word(s) representing the category.
+                List of categories: university home duties friends relax other 
+                Title: ${toDo.title} 
+                Description: ${toDo.description}`
+            }
+        ],
+        "temperature": 1,
+        "max_tokens": 10, 
+        "top_p": 1,
+        "stream": false
+    };
+    
+    console.log('Sending to API:', JSON.stringify(requestBody, null, 2));
+    
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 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"
+        },
+        body: JSON.stringify(requestBody)
+    });
+    
+    const data = await response.json();
+    console.log('API Response:', data);
+    return data.choices[0].message.content.trim();
+}
+
 let todoList = [];
 
 function initList() {
@@ -72,6 +110,7 @@ function updateTodoList() {
             const todoContent = `
                 <td>${todo.title || 'no title'}</td>
                 <td>${todo.description || 'no description'}</td>
+                <td>${todo.category || 'no category'}</td>
                 <td>${todo.place || 'no place'}</td>
                 <td>${formatDate(todo.dueDate)}</td>
             `;
@@ -104,7 +143,6 @@ function addTodo() {
     const inputDescription = document.getElementById("inputDescription");
     const inputPlace = document.getElementById("inputPlace");
     const inputDate = document.getElementById("inputDate");
-
     const newTodo = {
         title: inputTitle.value,
         description: inputDescription.value,
@@ -113,9 +151,15 @@ function addTodo() {
         dueDate: inputDate.value ? new Date(inputDate.value) : null
     };
 
-    todoList.push(newTodo);
-    window.localStorage.setItem("todos", JSON.stringify(todoList));
-    
+
+    getCategoryFromAI(newTodo).then(category => {
+  newTodo.category = category;
+  todoList.push(newTodo);
+  window.localStorage.setItem("todos", JSON.stringify(todoList));
+  updateJSONbin();
+  updateTodoList();
+    });
+
    
     inputTitle.value = '';
     inputDescription.value = '';
@@ -179,6 +223,14 @@ document.addEventListener('DOMContentLoaded', function() {
     searchInput.addEventListener("input", updateTodoList);
     updateTodoList();
 });
+
+
+const groqApiKey = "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";
+
+
+    
+
+    
 
 
 
