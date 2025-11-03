@@ -3,7 +3,8 @@
 
 
 //rozwiazanie doprowadzone do stanu "działającego" przez DeepSeek ( problemy z importem modułu grok więc jako zwykłe żadanie HTTP)
-async function getCategoryFromAI(toDo) {
+//... chociaz i tak to jest bardzo analogiczne do jednego z materiałów na stronie kursu
+async function getCategoryFromAI(toDo, key) {
     const requestBody = {
         "model": "llama-3.1-8b-instant",
         "messages": [
@@ -29,7 +30,7 @@ async function getCategoryFromAI(toDo) {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": "Bearer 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"
+            "Authorization": `Bearer ${key}`
         },
         body: JSON.stringify(requestBody)
     });
@@ -154,7 +155,7 @@ function addTodo() {
     };
 
 
-    getCategoryFromAI(newTodo).then(category => {
+    getCategoryFromAI(newTodo, groqApiKey).then(category => {
   newTodo.category = category;
   todoList.push(newTodo);
   window.localStorage.setItem("todos", JSON.stringify(todoList));
