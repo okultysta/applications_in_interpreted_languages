@@ -32,6 +32,7 @@ CREATE TABLE orders(
     username VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     phone_number VARCHAR(9) NOT NULL,
+    acceptance_date DATE,
     FOREIGN KEY(status_id) REFERENCES order_statuses(status_id)
 );
 
@@ -41,7 +42,7 @@ CREATE TABLE ordered_products(
     order_id INT NOT NULL,
     product_id INT NOT NULL,
     quantity INT NOT NULL,
-    total_price INT not null,
+    unit_price INT not null,
     PRIMARY KEY(order_id, product_id),
     FOREIGN KEY (product_id) REFERENCES products(product_id),
     FOREIGN KEY (order_id) REFERENCES orders(order_id)

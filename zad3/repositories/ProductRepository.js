@@ -1,5 +1,3 @@
-const { Sequelize, DataTypes } = require('sequelize');
-const sequelize = require('../data/db-config');
 const Product = require('../model/Product');
 
 module.exports.getAllProducts = () => {
@@ -7,7 +5,7 @@ module.exports.getAllProducts = () => {
 }
 
 module.exports.getProductById = (id) => {
-    return Product.findAll({
+    return Product.findOne({
         where: {
             productId: id
         }
@@ -19,5 +17,11 @@ module.exports.createNewProduct = (name, description, unitPrice, unitWeight, cat
         unitWeight: unitWeight, categoryId:categoryId });
 }
 
-//toDo
-//module.exports.updateProduct = ()
+
+module.exports.updateProduct = (id, data) => {
+    return Product.update(data, {
+        where: {
+            productId: id
+        }
+    });
+}
