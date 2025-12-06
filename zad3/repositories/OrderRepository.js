@@ -54,6 +54,16 @@ module.exports.getAllOrders = async () => {
         return orders;
 }
 
+module.exports.getOrderById = async(id) => {
+    let order = await Order.findOne({
+        where : {
+            statusId: id
+        }
+    });
+    getOrderProducts(order);
+    return order;
+}
+
 module.exports.getOrdersByStatusId = async (id) => {
     let orders =  await Order.findAll({
         where : {

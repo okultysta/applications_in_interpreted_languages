@@ -13,7 +13,7 @@ CREATE TABLE categories(
 CREATE TABLE products(
     product_id SERIAL NOT NULL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
-    description VARCHAR,
+    description VARCHAR NOT NULL,
     unit_price INT NOT NULL,
     unit_weight DECIMAL(10,2) NOT NULL,
     category_id INT NOT NULL,

@@ -12,6 +12,5 @@ INSERT INTO order_statuses(name)
 VALUES
 ('NOT CONFIRMED'),
 ('CONFIRMED'),
-('CANCELED'),
-('COMPLETED');
-
+('COMPLETED'),
+('CANCELED');

@@ -19,6 +19,7 @@ const Product = sequelize.define(
         },
         description: {
             type: DataTypes.STRING,
+            allowNull: false
         },
         unitPrice: {
             type: DataTypes.INTEGER,
