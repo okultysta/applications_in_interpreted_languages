@@ -39,4 +39,10 @@ router.post('/auth/register', RegistrationValidRules.registerUserRules,
     RegisterValidator.validate,AuthController.register);
 router.post('/auth/login', AuthController.authenticate);
 router.post('/auth/refresh', AuthController.getNewJwtToken);
+
+router.post('/init', AuthController.authenticateJwt,
+    AccessControlerProvider.allowRoles(2), ProductValidation.productListValidationRules,
+    productValidator.validate, ProductController.initializeProductList);
+
+
 module.exports = router;

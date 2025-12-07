@@ -40,7 +40,24 @@ exports.getProductSeo = (req, res) => {
             res.set('Content-Type', 'text/html');
             res.send(description);})
     })
-   
+}
+
+exports.initializeProductList = (req, res) => {
+    if(!req.body instanceof Array) {
+        res.status(StatusCodes.BAD_REQUEST).json({message: 'JSON root needs to be a list!'});
+    }
+    ProductRepository.getAllProducts().then( async maybeProducts => {
+        if(maybeProducts.length > 0) {
+            res.status(StatusCodes.CONFLICT).json({message: 'there is alerady some stuff in the system.'});
+        }
+        try {
+            await ProductRepository.initProducts(req.body);
+        }  catch(error) {
+            res.status(StatusCodes.BAD_REQUEST).json(error.message);
+        }
+        res.status(StatusCodes.OK).json({message: 'succesfuly initializated product list'});
+    })
+
 }
     
    
