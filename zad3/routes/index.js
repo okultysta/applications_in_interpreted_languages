@@ -11,6 +11,8 @@ const RegisterValidator = require('../interceptors/RegistrationValidator')
 const AuthController = require('../interceptors/AuthController');;
 const RegistrationValidRules = require('../interceptors/RegisterValidationRules');
 const AccessControlerProvider = require('../interceptors/AccessControllProvider');
+const OpinionValidationRules = require('../interceptors/OpinionValidationRules');
+const OpinionController = require('../controllers/OpinionController');
 
 const router = express.Router();
 
@@ -34,6 +36,8 @@ router.get('/orders',AuthController.authenticateJwt, OrderController.getAllOrder
 router.get('/orders/status/:id', AuthController.authenticateJwt,OrderController.getOrdersByStatusId);
 router.post('/orders',AuthController.authenticateJwt, OrderValidation.createOrderValidationRules, orderValidator.validate,  OrderController.createNewOrder);
 router.patch('/orders/:id', AuthController.authenticateJwt, OrderController.changeOrderStatus);
+router.post('/orders/:id/opinions', AuthController.authenticateJwt, AccessControlerProvider.allowRoles(1),
+OpinionValidationRules.createOpinionRules, orderValidator.validate, OpinionController.createNewOpinion);
 
 router.post('/auth/register', RegistrationValidRules.registerUserRules,
     RegisterValidator.validate,AuthController.register);
@@ -43,6 +47,7 @@ router.post('/auth/refresh', AuthController.getNewJwtToken);
 router.post('/init', AuthController.authenticateJwt,
     AccessControlerProvider.allowRoles(2), ProductValidation.productListValidationRules,
     productValidator.validate, ProductController.initializeProductList);
+
 
 
 module.exports = router;

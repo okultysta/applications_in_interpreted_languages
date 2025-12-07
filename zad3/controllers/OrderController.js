@@ -10,7 +10,7 @@ exports.getOrdersByStatusId = (req, res) => {
 }
 
 exports.createNewOrder = (req, res) => {
-    OrderRepository.createNewOrder(req.body).then((order) => {res.json(order);})
+    OrderRepository.createNewOrder(req.user.id, req.body).then((order) => {res.json(order);})
     .catch(err => res.status(StatusCodes.NOT_FOUND).json({
             error: err.message
         }));;
@@ -23,7 +23,14 @@ exports.changeOrderStatus = (req, res) => {
                 error: `order with id ${req.params.id} not found`
             });
         }
-        if(maybeOrder.statusId >= req.body[0].value){
+       const newStatusValue = req.body.patch[0]?.value;
+        if (newStatusValue === undefined) {
+            return res.status(StatusCodes.BAD_REQUEST).json({
+                error: 'Patch value is missing'
+            });
+        }
+
+        if(maybeOrder.statusId >= newStatusValue){
             return res.status(StatusCodes.CONFLICT).json({
                 error: 'cannot change order state to current or past!'
             })

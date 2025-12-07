@@ -1,6 +1,7 @@
 const { Sequelize, DataTypes } = require('sequelize');
 const sequelize = require('../data/db-config');
 const OrderStatus = require('./OrderStatus');
+const User = require('./User');
 
 
 const Order = sequelize.define('Order', {
@@ -16,6 +17,11 @@ const Order = sequelize.define('Order', {
         allowNull: false,
         field: 'status_id'
     },
+    userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        field: 'user_id'
+    },
     acceptanceDate: {
         type: DataTypes.DATE,
         field: 'acceptance_date'
@@ -29,5 +35,6 @@ const Order = sequelize.define('Order', {
 );
 
 Order.belongsTo(OrderStatus, {foreignKey: 'status_id'});
+Order.belongsTo(User, {foreignKey:'user_id'});
 
 module.exports = Order;

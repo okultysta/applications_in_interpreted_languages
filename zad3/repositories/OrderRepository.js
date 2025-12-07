@@ -5,7 +5,7 @@ const Product =require('../model/Product')
 const jsonpatch = require('fast-json-patch');
 
 
-module.exports.createNewOrder = async (body) => {
+module.exports.createNewOrder = async (userId, body) => {
     const t  = await  sequelize.transaction();
     let createdOrder = null;
     try {
@@ -13,6 +13,7 @@ module.exports.createNewOrder = async (body) => {
 
         createdOrder =  await Order.create({
             statusId: body.statusId,
+            userId: userId,
             acceptanceDate: body.acceptanceDate || null
         }, {transaction: t});
 
@@ -54,7 +55,7 @@ module.exports.getAllOrders = async () => {
 module.exports.getOrderById = async(id) => {
     let order = await Order.findOne({
         where : {
-            statusId: id
+            orderId: id
         }
     });
     getOrderProducts(order);
@@ -74,7 +75,7 @@ module.exports.getOrdersByStatusId = async (id) => {
 module.exports.changeOrderStatus = async (id, patch ) => {
     let order = await Order.findOne({
         where : {
-            statusId: id
+            orderId: id
         }
     });
     orderData = order.toJSON();

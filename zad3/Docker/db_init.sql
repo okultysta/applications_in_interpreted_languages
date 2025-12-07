@@ -23,4 +23,6 @@ VALUES
 ---haslo: 12345678
 INSERT INTO users(user_id, role_id, username, password_hash,email, phone_number)
 VALUES
-(1, 2, 'staffuser', '$2a$10$OoluQbJkbIs0acpovkBSduIjevit5jc5vZOBLEWP3fi2px7nyO4pm', 'staff@example.com', '123456789');
+(118937812
+, 2, 'staffuser', '$2a$10$OoluQbJkbIs0acpovkBSduIjevit5jc5vZOBLEWP3fi2px7nyO4pm',
+ 'staff@example.com', '123456789');

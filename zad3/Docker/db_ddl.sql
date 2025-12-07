@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS products CASCADE;
 DROP TABLE IF EXISTS categories CASCADE;
 DROP TABLE IF EXISTS orders CASCADE;
 DROP TABLE IF EXISTS order_statuses CASCADE;
+DROP TABLE IF EXISTS roles CASCADE;
 
 CREATE TABLE categories(
     category_id SERIAL NOT NULL PRIMARY KEY,
@@ -45,7 +46,8 @@ CREATE TABLE orders(
     status_id INT NOT NULL,
     user_id INT NOT NULL,
     acceptance_date DATE,
-    FOREIGN KEY(status_id) REFERENCES order_statuses(status_id)
+    FOREIGN KEY(status_id) REFERENCES order_statuses(status_id),
+    FOREIGN KEY(user_id) REFERENCES users(user_id)
 );
 
 
@@ -57,6 +59,14 @@ CREATE TABLE ordered_products(
     unit_price INT not null,
     PRIMARY KEY(order_id, product_id),
     FOREIGN KEY (product_id) REFERENCES products(product_id),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);
+
+CREATE TABLE opinions(
+    opinion_id SERIAL NOT NULL PRIMARY KEY,
+    order_id INT NOT NULL,
+    rating INT NOT NULL,
+    description VARCHAR NOT NULL,
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
 
