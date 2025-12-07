@@ -20,6 +20,20 @@ CREATE TABLE products(
     FOREIGN KEY (category_id) REFERENCES categories(category_id)
 );
 
+CREATE TABLE roles(
+    role_id SERIAL NOT NULL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE users(
+    user_id SERIAL NOT NULL PRIMARY KEY,
+    role_id INT NOT NULL,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(60) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    phone_number VARCHAR(9) NOT NULL,
+    FOREIGN KEY (role_id) REFERENCES roles(role_id)
+);
 
 CREATE TABLE order_statuses(
     status_id SERIAL NOT NULL PRIMARY KEY,
@@ -29,9 +43,7 @@ CREATE TABLE order_statuses(
 CREATE TABLE orders(
     order_id SERIAL NOT NULL PRIMARY KEY,
     status_id INT NOT NULL,
-    username VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    phone_number VARCHAR(9) NOT NULL,
+    user_id INT NOT NULL,
     acceptance_date DATE,
     FOREIGN KEY(status_id) REFERENCES order_statuses(status_id)
 );

@@ -14,3 +14,8 @@ VALUES
 ('CONFIRMED'),
 ('COMPLETED'),
 ('CANCELED');
+
+INSERT INTO roles(name)
+VALUES
+('USER'),
+('STAFF');

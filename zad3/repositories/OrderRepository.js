@@ -13,9 +13,6 @@ module.exports.createNewOrder = async (body) => {
 
         createdOrder =  await Order.create({
             statusId: body.statusId,
-            username: body.username,
-            email: body.email,
-            phoneNumber: body.phoneNumber,
             acceptanceDate: body.acceptanceDate || null
         }, {transaction: t});
 

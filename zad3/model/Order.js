@@ -16,19 +16,6 @@ const Order = sequelize.define('Order', {
         allowNull: false,
         field: 'status_id'
     },
-    username: {
-        type: DataTypes.STRING(255),
-        allowNull:false
-    },
-    email: {
-        type: DataTypes.STRING(255),
-        allowNull:false
-    },
-    phoneNumber: {
-        type: DataTypes.STRING(9),
-        allowNull:false,
-        field: 'phone_number'
-    },
     acceptanceDate: {
         type: DataTypes.DATE,
         field: 'acceptance_date'
