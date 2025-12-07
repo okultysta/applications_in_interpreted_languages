@@ -13,8 +13,11 @@ const router = express.Router();
 
 router.get('/products', ProductController.getAllProducts);
 router.get('/products/:id', ProductController.getProductById);
-router.post('/products', ProductValidation.productValidationRules, productValidator.validate, ProductController.createNewProduct);
-router.put('/products/:id', ProductValidation.productValidationRules, productValidator.validate, ProductController.updateProduct);
+router.post('/products', ProductValidation.productValidationRules, productValidator.validate,
+     ProductController.createNewProduct);
+router.put('/products/:id', ProductValidation.productValidationRules, productValidator.validate, 
+    ProductController.updateProduct);
+router.get('/products/:id/seo-description',ProductController.getProductSeo);
 
 router.get('/categories', CategoryController.getAllCategories);
 
