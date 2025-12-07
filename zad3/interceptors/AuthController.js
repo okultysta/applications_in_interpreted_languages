@@ -1,13 +1,13 @@
 const passport = require('passport');
 const jwt = require('jsonwebtoken');
-
+const {StatusCodes} =require('http-status-codes');
 
 exports.authenticate = async (req, res, next) => {
     passport.authenticate('login', (err, user, info) => {
         try {
             if(err|| !user) {
-                const error = new Error('An error occurred.');
-                return next(error);
+            const msg = err?.message || info?.message || 'Login failed';
+            return res.status(401).json({ message: msg });
             }
             req.login(
                 user, 
@@ -16,12 +16,12 @@ exports.authenticate = async (req, res, next) => {
                     if (error) return next(error);
                     const body = {
                         id: user.userId,
-                        username: user.username, 
-                        email: user.email,
                         roleId: user.roleId
                     }
-                    const token = jwt.sign({user:body}, 'TOP_SECRET', { expiresIn: '1h' })
-                    return res.json({token});
+                    
+                    const refreshToken = jwt.sign({user:body}, 'REFRESHING', { expiresIn: '7d' });
+                    const token = jwt.sign({user:body}, 'TOP_SECRET', { expiresIn: '1h' });
+                    return res.json({token, refreshToken});
                 }
             );
         } catch(error) {
@@ -44,3 +44,17 @@ exports.register = (req, res, next) => {
 
    exports.authenticateJwt = passport.authenticate('jwt', { session: false });
 
+exports.getNewJwtToken = (req, res) => {
+    const {refreshToken } = req.body.refreshToken;
+    if(!refreshToken) {
+        res.status(StatusCodes.UNAUTHORIZED).json({mesage: 'Not refresh JWT token present.'});
+    }
+    try {
+        const data  = jwt.verify(refreshToken, 'REFRESHING');
+        
+        const newAccessToken = jwt.sign({user:data}, 'TOP_SECRET', { expiresIn: '1h' });
+        res.json({accessToken: newAccessToken});
+    } catch(error) {
+        res.status(StatusCodes.FORBIDDEN).json({message: 'incorrect refresh token'});
+    }
+}

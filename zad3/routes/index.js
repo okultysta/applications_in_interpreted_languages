@@ -10,15 +10,19 @@ const OrderValidation = require('../interceptors/ValidOrderRules');
 const RegisterValidator = require('../interceptors/RegistrationValidator')
 const AuthController = require('../interceptors/AuthController');;
 const RegistrationValidRules = require('../interceptors/RegisterValidationRules');
+const AccessControlerProvider = require('../interceptors/AccessControllProvider');
 
 const router = express.Router();
 
 
 router.get('/products',AuthController.authenticateJwt, ProductController.getAllProducts);
 router.get('/products/:id', AuthController.authenticateJwt,ProductController.getProductById);
-router.post('/products',AuthController.authenticateJwt, ProductValidation.productValidationRules, productValidator.validate,
+router.post('/products',AuthController.authenticateJwt,
+    AccessControlerProvider.allowRoles(2), ProductValidation.productValidationRules, productValidator.validate,
      ProductController.createNewProduct);
-router.put('/products/:id', AuthController.authenticateJwt,ProductValidation.productValidationRules, productValidator.validate, 
+router.put('/products/:id', AuthController.authenticateJwt,
+    AccessControlerProvider.allowRoles(2),
+    ProductValidation.productValidationRules, productValidator.validate, 
     ProductController.updateProduct);
 router.get('/products/:id/seo-description',AuthController.authenticateJwt,ProductController.getProductSeo);
 
@@ -34,5 +38,5 @@ router.patch('/orders/:id', AuthController.authenticateJwt, OrderController.chan
 router.post('/auth/register', RegistrationValidRules.registerUserRules,
     RegisterValidator.validate,AuthController.register);
 router.post('/auth/login', AuthController.authenticate);
-
+router.post('/auth/refresh', AuthController.getNewJwtToken);
 module.exports = router;
