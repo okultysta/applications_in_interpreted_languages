@@ -21,7 +21,8 @@ exports.authenticate = async (req, res, next) => {
                     
                     const refreshToken = jwt.sign({user:body}, 'REFRESHING', { expiresIn: '7d' });
                     const token = jwt.sign({user:body}, 'TOP_SECRET', { expiresIn: '1h' });
-                    return res.json({token, refreshToken});
+                    const roleId = user.roleId;
+                    return res.json({roleId, token, refreshToken});
                 }
             );
         } catch(error) {

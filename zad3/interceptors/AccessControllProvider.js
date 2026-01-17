@@ -1,8 +1,5 @@
 const JWTstrategy = require('passport-jwt').Strategy;
 
-
-
-
 exports.allowRoles = (roleId) => {
     return (req, res, next) => {
         if(roleId != req.user.roleId) {
